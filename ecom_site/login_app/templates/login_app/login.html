@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="{% static 'login_app/style3.css' %}">
+</head>
+<body>
+  <div class="background"></div>
+
+  <div class="form-container">
+<form method="POST" action="{% url 'login_auth' %}">
+        {% csrf_token %}
+      <h2>Login</h2>
+      <p class="subheading">Create Your Account</p>
+
+
+      <label>Email Address</label>
+      <div class="input-box">
+        <input type="email" name="email" placeholder="Enter email" required>
+        <img src="{% static 'login_app/ei.png' %}" alt="Email Icon" class="icon-img">
+      </div>
+
+      <label>Password</label>
+      <div class="input-box">
+        <input type="password" name="password" placeholder="Password" required>
+        <img src="{% static 'login_app/pi.png' %}" alt="Password Icon" class="icon-img">
+      </div>
+
+
+      <button type="submit">Login</button>
+
+      <p class="login-link">I'm already a member! <a href="{% url 'signup' %}">Sign Up</a></p>
+    </form>
+  </div>
+</body>
+</html>

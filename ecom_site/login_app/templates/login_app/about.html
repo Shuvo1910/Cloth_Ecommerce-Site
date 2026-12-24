@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - My Shop</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: #fff;
+      color: #333;
+      line-height: 1.6;
+    }
+
+
+    .navbar {
+      background-color: #070e16;
+      padding: 20px 10%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 40px;
+    }
+
+    .navbar ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: bold;
+      font-size: 16px;
+      position: relative;
+    }
+
+    .navbar ul li a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0%;
+      height: 2px;
+      background-color: #f9b233;
+      transition: 0.3s ease;
+    }
+
+    .navbar ul li a:hover::after {
+      width: 100%;
+    }
+
+    .about-hero {
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url("{% static 'login_app/about.jpg' %}") center/cover no-repeat;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 100px 10%;
+    }
+
+    .about-text {
+      max-width: 50%;
+    }
+
+    .about-text h1 {
+      font-size: 40px;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+
+    .about-text .btn {
+      background-color: #f9b233;
+      color: #000;
+      padding: 12px 25px;
+      text-transform: uppercase;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+
+    .about-features {
+      color: #f9b233;
+      max-width: 40%;
+    }
+
+    .about-features h2 {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .feature-icon {
+      font-size: 24px;
+      margin-right: 10px;
+    }
+
+    .feature h4 {
+      margin: 0;
+      color: #fff;
+    }
+
+    .feature p {
+      margin: 5px 0 0;
+      color: #ccc;
+      font-size: 14px;
+    }
+
+    .about-detail {
+      padding: 80px 10%;
+      text-align: center;
+    }
+
+    .about-detail h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    .underline {
+      width: 50px;
+      height: 4px;
+      background-color: #f9b233;
+      margin: 10px auto 30px;
+    }
+
+    .about-detail p {
+      max-width: 800px;
+      margin: 0 auto 20px;
+    }
+
+    .contact-section {
+      background-color: #f9b233;
+      padding: 60px 10%;
+      color: #000;
+    }
+
+    .contact-section h2 {
+      font-size: 30px;
+      margin-bottom: 30px;
+    }
+
+    .contact-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      padding: 15px;
+      border: none;
+      width: 100%;
+      font-size: 16px;
+    }
+
+    .contact-form textarea {
+      grid-column: 1 / -1;
+      height: 120px;
+    }
+
+.contact-form button {
+  grid-column: 2;
+  background: none;
+  border: 2px solid #000;       
+  color: #000;                 
+  padding: 10px 25px;
+  text-transform: uppercase;
+  font-weight: bold;
+  cursor: pointer;
+  justify-self: end;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.contact-form button:hover {
+  background-color: #000;       
+  color: #f9b233;              
+  border-color: #000;
+}
+
+.footer {
+  background-color: #222;
+  color: #fff;
+  padding: 30px 0;
+  text-align: center;
+}
+
+.footer a {
+  display: inline-block;
+  margin: 0 15px;
+  color: #f9b233;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 18px;
+  vertical-align: middle;
+  transition: color 0.3s ease;
+}
+
+.footer a i {
+  margin-right: 8px;
+  font-size: 20px;
+}
+
+.footer a:hover {
+  color: #fff;
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <ul>
+      <li><a href="{% url 'home' %}">Home</a></li>
+      <li><a href="{% url 'products' %}">Products</a></li>
+      <li><a href="{% url 'about' %}">About & Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="about-hero">
+    <div class="about-text">
+      <h1>About Our Clothing Shop</h1>
+      <p>We provide a wide range of fashion items including Shari, T-Shirts, Pants, Kids Wear, and Cosmetics. Style and comfort delivered at your doorstep.</p>
+      <button class="btn">Shop Now</button>
+    </div>
+    <div class="about-features">
+      <h2>What We Offer</h2>
+      <div class="feature">
+        <div class="feature-icon">👗</div>
+        <div>
+          <h4>Shari & Traditional</h4>
+          <p>Elegant and authentic traditional collections.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">👕</div>
+        <div>
+          <h4>T-Shirts & Casuals</h4>
+          <p>Trendy and comfortable everyday wear.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🚼</div>
+        <div>
+          <h4>Kids & Cosmetics</h4>
+          <p>Quality products for little ones and beauty lovers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detail Section -->
+  <section class="about-detail">
+    <h2>About Our Store</h2>
+    <div class="underline"></div>
+    <p>We are an online fashion destination offering a curated selection of quality clothing and beauty items. Our goal is to make shopping fun, simple, and accessible for everyone.</p>
+    <p>From vibrant Sharis to trendy T-shirts and pants, plus cute kids items and trusted cosmetics, we deliver both variety and value. Experience convenience, comfort, and great style.</p>
+    <p>Start your fashion journey with us today!</p>
+  </section>
+
+  <!-- Contact Section -->
+<section class="contact-section">
+  <h2>Contact Us</h2>
+<form class="contact-form" method="POST" action="{% url 'contact' %}">
+    {% csrf_token %}
+    <input type="text" name="name" placeholder="Name" required>
+    <input type="email" name="email" placeholder="Email Address" required>
+    <textarea name="message" placeholder="Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<footer class="footer">
+  <a href="#" target="_blank" rel="noopener noreferrer">
+    <i class="fab fa-facebook-f"></i> Facebook
+  </a>
+  <a href="#" target="_blank" rel="noopener noreferrer">
+    <i class="fab fa-whatsapp"></i> WhatsApp
+  </a>
+</footer>
+
+</body>
+</html>

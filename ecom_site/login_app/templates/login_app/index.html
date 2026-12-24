@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+  <title>My Shop</title>
+  <link rel="stylesheet" href="{% static 'login_app/style.css' %}">
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="{% static 'login_app/logo.png' %}" alt="My shop logo">
+  </div>
+  <nav>
+    <ul>
+      <li><a href="{% url 'home' %}">Home</a></li>
+      <li><a href="{% url 'products' %}">Products</a></li>
+      <li><a href="{% url 'about' %}">About & Contact</a></li>
+
+{% if request.session.user_email %}
+  <li><a href="{% url 'logout' %}">Logout</a></li>
+  <li><span style="color: white;">Welcome, {{ request.session.user_name }}</span></li>
+{% else %}
+  <li><a href="{% url 'signup' %}">Signup</a></li>
+  <li><a href="{% url 'login_auth' %}">Login</a></li>
+{% endif %}
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+  <h1>Welcome to My Shop</h1>
+  <p><h3>Experience the Perfect Items</h3></p>
+  <a href="products" class="btn">Explore Our Products</a>
+</div>
+</section>
+
+<section class="about dark-theme">
+  <div class="about-content">
+    <h2>About My Shop</h2>
+    <p>Discover stylish fashion in a cozy and rustic atmosphere. 
+       At Style Haven, we are dedicated to delivering high-quality clothing that enhances your confidence and expression.</p>
+    <p>Our designers carefully curate each piece using premium, locally sourced fabrics and distinctive design elements.</p> 
+    <p>From timeless classics to modern trends, our collections offer something for everyone — whether you're dressing up or keeping it casual.</p>
+    <p>Our chefs meticulously craft each burger using locally sourced ingredients and unique flavor combinations.</p>
+    <a href="{% url 'products' %}" class="btn">Choose the best</a>
+  </div>
+  <div class="about-image">
+    <img src="{% static 'login_app/a1.png' %}" alt="About Image">
+  </div>
+</section>
+
+<section class="Product-section">
+  <h2 class="product-heading">Latest Collections</h2>
+  <div class="Product-items">
+    <div class="product-card">
+      <img src="{% static 'login_app/p1.webp' %}" alt="Classic Shirt">
+      <h3>Classic Shirt</h3>
+      <p>Comfortable and stylish everyday wear.</p>
+      <button class="buy-btn">Buy Now</button>
+    </div>
+    <div class="product-card">
+      <img src="{% static 'login_app/p2.webp' %}" alt="Pant">
+      <h3>Pant</h3>
+      <p>Perfect for chilly days.</p>
+      <button class="buy-btn">Buy Now</button>
+    </div>
+    <div class="product-card">
+      <img src="{% static 'login_app/p3.webp' %}" alt="Shari">
+      <h3>Shari</h3>
+      <p>Choose the best collections.</p>
+      <button class="buy-btn">Buy Now</button>
+    </div>
+    <div class="product-card">
+      <img src="{% static 'login_app/p4.webp' %}" alt="Moisturizer">
+      <h3>Moisturizer</h3>
+      <p>Take care of your face with the best moisturizer.</p>
+      <button class="buy-btn">Buy Now</button>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <h2>What Our Customers Say</h2>
+  <div class="testimonial">
+    <img src="{% static 'login_app/cus1.jpg' %}" alt="Customer 1">
+    <p>"The burgers at Berger Hut are simply amazing! The flavors are rich, and the ingredients are always fresh."</p>
+    <h4>John Doe</h4>
+  </div>
+  <div class="testimonial">
+    <img src="{% static 'login_app/cus2.jpg' %}" alt="Customer 2">
+    <p>"Berger Hut never disappoints! The quality of their burgers and the friendly service make it a top-notch dining experience."</p>
+    <h4>Jane Smith</h4>
+  </div>
+</section>
+
+<section class="gallery">
+  <h2>Gallery</h2>
+  <div class="image-grid">
+    <div class="image-item"><img src="{% static 'login_app/ga1.jpg' %}" alt="Gallery 1"></div>
+    <div class="image-item"><img src="{% static 'login_app/ga2.jpg' %}" alt="Gallery 2"></div>
+    <div class="image-item"><img src="{% static 'login_app/ga3.jpg' %}" alt="Gallery 3"></div>
+    <div class="image-item"><img src="{% static 'login_app/ga4.jpg' %}" alt="Gallery 4"></div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="contact-container">
+    <h2>Contact Us</h2>
+    <div class="contact-info">
+      <div class="info-item">
+        <p>Dhaka, Bangladesh</p>
+      </div>
+      <div class="info-item">
+        <p>+880123456789</p>
+      </div>
+      <div class="info-item">
+        <p>user123@gmail.com</p>
+      </div>
+    </div>
+
+    <div class="social-icons">
+      <a href="#" target="_blank">
+        <img src="{% static 'login_app/fi.png' %}" alt="Facebook" class="social-icon">
+      </a>
+      <a href="#" target="_blank">
+        <img src="{% static 'login_app/wi.png' %}" alt="WhatsApp" class="social-icon">
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-logo">
+      <img src="{% static 'login_app/logo.png' %}" alt="Logo">
+    </div>
+    <nav class="footer-links">
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'products' %}">Products</a>
+      <a href="{% url 'about' %}">About & Contact</a>
+    </nav>
+    <div class="footer-social">
+      <a href="#"><i class="facebook"></i></a>
+      <a href="#"><i class="whatsapp"></i></a>
+    </div>
+  </div>
+  <p class="footer-text">&copy; 2025 My Shop. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
